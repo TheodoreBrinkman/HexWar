@@ -1,0 +1,139 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.40",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "SM_FX_Crater_Small_01"
+  }
+ ],
+ "materials": [
+  {
+   "doubleSided": true,
+   "name": "M_FX_Crater_Small_01",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0,
+     "texCoord": 0
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.95
+   },
+   "alphaMode": "OPAQUE"
+  }
+ ],
+ "meshes": [
+  {
+   "name": "SM_FX_Crater_Small_01",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 73,
+   "max": [
+    0.800000011920929,
+    0.15786166489124298,
+    0.800000011920929
+   ],
+   "min": [
+    -0.800000011920929,
+    -0.05000000074505806,
+    -0.800000011920929
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 73,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 73,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 396,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 876,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 876,
+   "byteOffset": 876,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 584,
+   "byteOffset": 1752,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 792,
+   "byteOffset": 2336,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 3128,
+   "uri": "SM_FX_Crater_Small_01.bin"
+  }
+ ],
+ "images": [
+  {
+   "uri": "../Textures/T_FX_Crater_Small_Atlas_01_2x2_Mesh_D.png"
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "textures": [
+  {
+   "source": 0,
+   "sampler": 0
+  }
+ ]
+}

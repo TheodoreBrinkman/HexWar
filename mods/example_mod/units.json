@@ -1,0 +1,6 @@
+{
+	"units": {
+		"example_scout_bike": {"name": "Scout Bike", "model": "hover", "c": 1, "m": 8, "f": 3, "a": 3, "d": 1, "height": 1.5, "munition": "example_green_tracer"},
+		"example_heavy_bike": {"name": "Heavy Bike", "model": "hover", "c": 2, "m": 6, "f": 5, "a": 3, "d": 2, "height": 1.8, "munition": "example_heavy_tracer"}
+	}
+}

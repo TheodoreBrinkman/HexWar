@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://ui/common/menu_screen.tscn" id="1_base"]
+[ext_resource type="Script" path="res://ui/campaigns/campaigns.gd" id="2_script"]
+
+[node name="Campaigns" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Heading" parent="Margin/Panel/Content" index="0"]
+text = "CAMPAIGNS"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Panel/Content/Body" index="0"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Margin/Panel/Content/Body/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Note" type="Label" parent="Margin/Panel/Content/Body/Scroll/List"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "No campaigns available yet."
+
+[node name="Campaign1" type="Button" parent="Margin/Panel/Content/Body/Scroll/List"]
+layout_mode = 2
+disabled = true
+text = "Campaign 1 - Coming Soon"
+alignment = 0
+
+[node name="Campaign2" type="Button" parent="Margin/Panel/Content/Body/Scroll/List"]
+layout_mode = 2
+disabled = true
+text = "Campaign 2 - Coming Soon"
+alignment = 0

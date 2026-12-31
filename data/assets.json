@@ -1,0 +1,31 @@
+{
+	"_comment": "3D model assets that units can use (a unit lists one by id in its \"asset\" field; a unit without one - or whose asset fails to load - keeps its procedural model). Each asset is a Steelfront animated glTF: give \"pack\" (e.g. TanksArmour = res://assets/steelfront/Steelfront_TanksArmour_v1.0) and \"file\" (e.g. SM_Veh_Tank_Light_01) and the scene, destroyed wreck and textures are found by convention, or give \"scene\" (and optionally \"destroyed\") as full res:// paths. Fields: scale (model scale; the models are authored in metres, a hex is 7.5 m), animations (state -> clip name, merged over defaults.animations; an empty string = this asset has no such clip), loop (states that loop; defaults.loop otherwise), turret (name suffix of the part that turns toward targets; empty = none), rotors (parts that spin: part = name suffix, axis = x|y|z in Godot axes, dps = degrees per second; a matching <part>_Blur object replaces the blades), track_u_per_m (UV scroll of the tracks per metre driven; 0 = none), move_ref_mps (the speed the Move clip was authored at; playback speeds up with the unit). Textures: the camouflage set (Woodland, Desert, Winter) follows the biome, and a TeamMask texture next to the atlas, when there is one, takes the player's team colour. States: idle, move, fire, fire_alt, hit_front, hit_rear, hit_left, hit_right, death.",
+	"defaults": {
+		"scale": 1.0,
+		"animations": {
+			"idle": "Idle", "move": "Move", "fire": "Fire_Main", "fire_alt": "Fire_MG",
+			"hit_front": "Hit_React_Front", "hit_rear": "Hit_React_Rear", "hit_left": "Hit_React_Left", "hit_right": "Hit_React_Right",
+			"death": "Death"
+		},
+		"loop": ["idle", "move"],
+		"turret": "Turret",
+		"track_u_per_m": 0.2069,
+		"move_ref_mps": 1.7
+	},
+	"assets": {
+		"tank_light_01": {"pack": "TanksArmour", "file": "SM_Veh_Tank_Light_01"},
+		"tank_medium_01": {"pack": "TanksArmour", "file": "SM_Veh_Tank_Medium_01", "scale": 0.8},
+		"tank_medium_02": {"pack": "TanksArmour", "file": "SM_Veh_Tank_Medium_02", "scale": 0.8},
+		"tank_heavy_02": {"pack": "TanksArmour", "file": "SM_Veh_Tank_Heavy_02", "scale": 0.8},
+		"ifv_01": {"pack": "TanksArmour", "file": "SM_Veh_IFV_01", "scale": 0.9},
+		"apc_tracked_01": {"pack": "TanksArmour", "file": "SM_Veh_APC_Tracked_01", "animations": {"fire": "Fire_MG"}, "turret": ""},
+		"apc_wheeled_02": {"pack": "TanksArmour", "file": "SM_Veh_APC_Wheeled_02", "animations": {"fire": "Fire_MG"}, "turret": "", "track_u_per_m": 0},
+		"spg_01": {"pack": "ArtilleryRockets", "file": "SM_Veh_SPG_01", "scale": 0.8},
+		"spg_02": {"pack": "ArtilleryRockets", "file": "SM_Veh_SPG_02", "scale": 0.8},
+		"jeep_01": {"pack": "LightVehicles", "file": "SM_Veh_Jeep_01", "animations": {"fire": "", "fire_alt": ""}, "turret": "", "track_u_per_m": 0},
+		"heli_attack_01": {"pack": "Helicopters", "file": "SM_Air_Heli_Attack_01", "scale": 0.5, "animations": {"idle": "", "move": "", "fire": "", "fire_alt": "", "hit_front": "", "hit_rear": "", "hit_left": "", "hit_right": "", "death": ""}, "turret": "", "rotors": [{"part": "Rotor_Main", "axis": "y", "dps": 900}, {"part": "Rotor_Tail", "axis": "x", "dps": 1400}]},
+		"heli_attack_02": {"pack": "Helicopters", "file": "SM_Air_Heli_Attack_02", "scale": 0.5, "animations": {"idle": "", "move": "", "fire": "", "fire_alt": "", "hit_front": "", "hit_rear": "", "hit_left": "", "hit_right": "", "death": ""}, "turret": "", "rotors": [{"part": "Rotor_Main", "axis": "y", "dps": 900}, {"part": "Rotor_Tail", "axis": "x", "dps": 1400}]},
+		"heli_scout_01": {"pack": "Helicopters", "file": "SM_Air_Heli_Scout_01", "scale": 0.7, "animations": {"idle": "", "move": "", "fire": "", "fire_alt": "", "hit_front": "", "hit_rear": "", "hit_left": "", "hit_right": "", "death": ""}, "turret": "", "rotors": [{"part": "Rotor_Main", "axis": "y", "dps": 900}, {"part": "Rotor_Tail", "axis": "x", "dps": 1400}]},
+		"heli_transport_01": {"pack": "Helicopters", "file": "SM_Air_Heli_Transport_01", "scale": 0.45, "animations": {"idle": "", "move": "", "fire": "", "fire_alt": "", "hit_front": "", "hit_rear": "", "hit_left": "", "hit_right": "", "death": ""}, "turret": "", "rotors": [{"part": "Rotor_Main", "axis": "y", "dps": 700}, {"part": "Rotor_Tail", "axis": "x", "dps": 1400}]}
+	}
+}

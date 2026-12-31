@@ -1,0 +1,18 @@
+{
+	"tiles": {
+		"example_crystal_field": {
+			"name": "Crystal Field",
+			"like": "rubble",
+			"color": [0.45, 0.35, 0.6],
+			"grade": 2,
+			"cover": 1,
+			"movement": {"hover": 1},
+			"decor": [
+				{"shape": "cone", "count": 4, "spread": [0.5, 0.45], "radius": 0.1, "height": [0.3, 0.7], "color": [0.7, 0.5, 0.95]}
+			],
+			"placement": [
+				{"biomes": ["badlands", "desert"], "on": ["rubble", "badlands"], "chance": 120}
+			]
+		}
+	}
+}

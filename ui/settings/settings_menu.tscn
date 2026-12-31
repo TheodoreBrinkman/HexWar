@@ -1,0 +1,287 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://ui/common/menu_screen.tscn" id="1_base"]
+[ext_resource type="Script" path="res://ui/settings/settings_menu.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://ui/settings/audio_panel.tscn" id="3_audio"]
+[ext_resource type="PackedScene" path="res://ui/settings/controls_panel.tscn" id="4_controls"]
+
+[node name="SettingsMenu" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Panel" parent="Margin" index="0"]
+custom_minimum_size = Vector2(860, 0)
+
+[node name="Content" parent="Margin/Panel" index="0"]
+theme_override_constants/separation = 12
+
+[node name="Heading" parent="Margin/Panel/Content" index="0"]
+text = "SETTINGS"
+
+[node name="Tabs" type="TabContainer" parent="Margin/Panel/Content/Body" index="0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Audio" type="ScrollContainer" parent="Margin/Panel/Content/Body/Tabs"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="AudioPanel" parent="Margin/Panel/Content/Body/Tabs/Audio" instance=ExtResource("3_audio")]
+layout_mode = 2
+
+[node name="Graphics" type="ScrollContainer" parent="Margin/Panel/Content/Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="Rows" type="GridContainer" parent="Margin/Panel/Content/Body/Tabs/Graphics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="CurrentLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Right now"
+
+[node name="CurrentInfo" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="DisplayModeLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Display Mode"
+
+[node name="DisplayModeOption" type="OptionButton" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 0
+fit_to_longest_item = false
+
+[node name="ResolutionLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Resolution"
+
+[node name="ResolutionOption" type="OptionButton" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 0
+fit_to_longest_item = false
+
+[node name="VSyncLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "VSync"
+
+[node name="VSyncToggle" type="CheckButton" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Off"
+
+[node name="FpsLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Max Frame Rate"
+
+[node name="FpsOption" type="OptionButton" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 0
+fit_to_longest_item = false
+
+[node name="MsaaLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Anti-Aliasing (MSAA)"
+
+[node name="MsaaOption" type="OptionButton" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 0
+fit_to_longest_item = false
+
+[node name="FxaaLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "FXAA"
+
+[node name="FxaaToggle" type="CheckButton" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Off"
+
+[node name="ScaleLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "3D Render Scale"
+
+[node name="ScaleRow" type="HBoxContainer" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="ScaleSlider" type="HSlider" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows/ScaleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 0.05
+
+[node name="ScaleValueLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows/ScaleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="UiScaleLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Interface Scale"
+
+[node name="UiScaleRow" type="HBoxContainer" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="UiScaleSlider" type="HSlider" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows/UiScaleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Makes the menus and the battle interface bigger or smaller. Applies when you let go of the slider."
+step = 0.05
+
+[node name="UiScaleValueLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows/UiScaleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="ShadowLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Shadow Quality"
+
+[node name="ShadowOption" type="OptionButton" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 0
+fit_to_longest_item = false
+
+[node name="RaytracingLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Raytracing (Experimental)"
+
+[node name="RaytracingToggle" type="CheckButton" parent="Margin/Panel/Content/Body/Tabs/Graphics/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Off"
+
+[node name="Gameplay" type="ScrollContainer" parent="Margin/Panel/Content/Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 2
+
+[node name="Rows" type="GridContainer" parent="Margin/Panel/Content/Body/Tabs/Gameplay"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="MapKindLabel" type="Label" parent="Margin/Panel/Content/Body/Tabs/Gameplay/Rows"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Battlefield"
+
+[node name="MapKindOption" type="OptionButton" parent="Margin/Panel/Content/Body/Tabs/Gameplay/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Which kind of map new games start with. Quick Play and the multiplayer lobby can still change it for one game."
+alignment = 0
+fit_to_longest_item = false
+
+[node name="MapKindNote" type="Label" parent="Margin/Panel/Content/Body/Tabs/Gameplay/Rows"]
+layout_mode = 2
+
+[node name="MapKindHint" type="Label" parent="Margin/Panel/Content/Body/Tabs/Gameplay/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"MutedLabel"
+text = ""
+autowrap_mode = 3
+
+[node name="Controls" type="ScrollContainer" parent="Margin/Panel/Content/Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 3
+
+[node name="ControlsPanel" parent="Margin/Panel/Content/Body/Tabs/Controls" instance=ExtResource("4_controls")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="Margin/Panel/Content/Body"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="RevertButton" type="Button" parent="Margin/Panel/Content/Body/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Put every setting back to how it was when you opened this screen."
+text = "Revert changes"
+
+[node name="ApplyButton" type="Button" parent="Margin/Panel/Content/Body/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Save the settings now and stay here."
+text = "Apply and save"
+
+[node name="KeepDisplayDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Keep these display settings?"
+initial_position = 1
+ok_button_text = "Keep"
+cancel_button_text = "Go back"
+dialog_autowrap = true
+
+[node name="KeepDisplayTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

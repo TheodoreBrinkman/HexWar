@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cf65wp7m7n0p2"]
+
+[ext_resource type="PackedScene" path="res://ui/common/menu_screen.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://nuq73ckr1gr" path="res://ui/credits/credits.gd" id="2_script"]
+
+[node name="Credits" unique_id=1481784242 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Heading" parent="Margin/Panel/Content" index="0"]
+text = "CREDITS"
+
+[node name="Text" type="RichTextLabel" parent="Margin/Panel/Content/Body" index="0" unique_id=1153770667]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[b][u]Design & Programming[/u][/b]
+Theo Brinkman
+
+[b][u]Art & Audio[/u][/b]
+@Icons Pack - Valentin Fossati (Voxybuns)
+SteelCore Miitary Assets - Bluefrost Lowpoly
+Kitten - Kerzoven
+TBD
+
+[b][u]Built with[/u][/b]
+Godot Engine"

@@ -1,0 +1,18 @@
+res://ARCHITECTURE.md
+<<<<
+    FB --> FD[field_deployment / field_layout]
+====
+    FB --> FD[field_deployment / field_layout]
+    FMap[FieldMap: ground, pieces, painted terrain] --> FPaint[field_paint]
+    FB --> FMap
+>>>>
+<<<<
+There are 20 suites and 110 test cases:
+====
+There are 22 suites and 133 test cases:
+>>>>
+<<<<
+`field` (height field, pieces, paths, layouts),
+====
+`field` (height field, pieces, paths, layouts), `field_paint` (brush strokes, painted terrain in the rules, the editor brush), `contrast` (theme contrast),
+>>>>

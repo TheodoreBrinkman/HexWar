@@ -1,0 +1,137 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.40",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "SM_FX_Wreck_Wheeled_Husk_01_LOD1"
+  }
+ ],
+ "materials": [
+  {
+   "name": "M_FX_Debris",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0,
+     "texCoord": 0
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.82
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "SM_FX_Wreck_Wheeled_Husk_01_LOD1",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 998,
+   "max": [
+    2.383291244506836,
+    2.1499998569488525,
+    3.6226518154144287
+   ],
+   "min": [
+    -2.4059982299804688,
+    -0.020486341789364815,
+    -3.645414113998413
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 998,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 998,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 1584,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 11976,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 11976,
+   "byteOffset": 11976,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 7984,
+   "byteOffset": 23952,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 3168,
+   "byteOffset": 31936,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 35104,
+   "uri": "SM_FX_Wreck_Wheeled_Husk_01_LOD1.bin"
+  }
+ ],
+ "images": [
+  {
+   "uri": "../Textures/T_FX_Debris_Atlas_01.png"
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "textures": [
+  {
+   "source": 0,
+   "sampler": 0
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxEmpty" id="tree_plain"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="tree_hover"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[resource]
+TreeButton/base_type = &"Button"
+TreeButton/font_sizes/font_size = 14
+TreeButton/styles/disabled = SubResource("tree_plain")
+TreeButton/styles/focus = SubResource("tree_plain")
+TreeButton/styles/hover = SubResource("tree_hover")
+TreeButton/styles/normal = SubResource("tree_plain")
+TreeButton/styles/pressed = SubResource("tree_plain")
+TreeHeaderButton/base_type = &"TreeButton"
+TreeHeaderButton/colors/font_color = Color(0.25, 0.85, 1, 1)
+TreeHeaderButton/colors/font_focus_color = Color(0.25, 0.85, 1, 1)
+TreeHeaderButton/colors/font_hover_color = Color(0.25, 0.85, 1, 1)
+TreeHeaderButton/colors/font_hover_pressed_color = Color(0.25, 0.85, 1, 1)
+TreeHeaderButton/colors/font_pressed_color = Color(0.25, 0.85, 1, 1)
+TreeRowLabel/base_type = &"Label"
+TreeRowLabel/font_sizes/font_size = 13
+TreeCountLabel/base_type = &"Label"
+TreeCountLabel/colors/font_color = Color(0.25, 0.85, 1, 1)
+TreeCountLabel/font_sizes/font_size = 14

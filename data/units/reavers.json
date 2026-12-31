@@ -1,0 +1,7 @@
+{
+	"_comment": "Free Reavers units (placeholder). Same format as generic.json. The faction's units are added to the generic ones.",
+	"units": {
+		"reaver_raider": {"name": "Reaver Raider", "model": "wheeled", "c": 1, "m": 5, "f": 3, "a": 1, "d": 1, "abilities": ["wheeled", "rapid", "alert"], "height": 2.2, "barrel": 0.5},
+		"reaver_jumper": {"name": "Reaver Jumper", "model": "mech", "c": 2, "m": 5, "f": 4, "a": 2, "d": 2, "abilities": ["walker", "jump_jets"], "height": 9.0, "barrel": 0.5}
+	}
+}

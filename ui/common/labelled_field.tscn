@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/common/labelled_field.gd" id="1_script"]
+
+[node name="LabelledField" type="VBoxContainer"]
+script = ExtResource("1_script")
+
+[node name="Caption" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"

@@ -1,0 +1,9 @@
+{
+	"id": "example_core",
+	"name": "Example Core",
+	"version": "1.2.0",
+	"author": "HexWar",
+	"description": "A shared library mod: provides the green tracer munition that Example Mod uses. Mods that need it list it under \"dependencies\".",
+	"priority": 10,
+	"munitions": ["munitions.json"]
+}

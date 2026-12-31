@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3]
+
+[resource]
+CardDarkLabel/base_type = &"Label"
+CardDarkLabel/colors/font_color = Color(0.08, 0.09, 0.12, 1)
+CardDarkLabel/colors/font_outline_color = Color(0.97, 0.98, 1, 1)
+CardDarkLabel/constants/outline_size = 5
+CardLightLabel/base_type = &"Label"
+CardLightLabel/colors/font_color = Color(0.97, 0.98, 1, 1)
+CardLightLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+CardLightLabel/constants/outline_size = 5

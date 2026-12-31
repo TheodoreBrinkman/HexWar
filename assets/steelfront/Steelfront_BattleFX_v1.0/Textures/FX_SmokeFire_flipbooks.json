@@ -1,0 +1,122 @@
+{
+ "T_FX_Smoke_Screen_Loop_01_8x8": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 16,
+  "loop": true,
+  "quad_m": 12.0,
+  "pivot_from_bottom": 0.081,
+  "pivot_from_left": 0.5,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "+U slow (wind 0.15 m/s), slight +V. Mirror U for wind to the left"
+ },
+ "T_FX_Dust_Puff_01_8x4": {
+  "cols": 8,
+  "rows": 4,
+  "frames": 32,
+  "fps": 20,
+  "loop": false,
+  "quad_m": 4.0,
+  "pivot_from_bottom": 0.099,
+  "pivot_from_left": 0.5,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "none (one-shot burst, random flip U is fine)"
+ },
+ "T_FX_Trail_Missile_Puff_01_8x4": {
+  "cols": 8,
+  "rows": 4,
+  "frames": 32,
+  "fps": 20,
+  "loop": false,
+  "quad_m": 2.0,
+  "pivot_from_bottom": 0.5,
+  "pivot_from_left": 0.5,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "none (one-shot puff, random rotation / flip is fine)"
+ },
+ "T_FX_Smoke_Gun_Wisp_01_8x4": {
+  "cols": 8,
+  "rows": 4,
+  "frames": 32,
+  "fps": 20,
+  "loop": false,
+  "quad_m": 4.0,
+  "pivot_from_bottom": 0.259,
+  "pivot_from_left": 0.2,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "+U (along the barrel), slight +V. Mirror U when the gun points screen-left"
+ },
+ "T_FX_Fire_Wreck_Loop_01_8x4": {
+  "cols": 8,
+  "rows": 4,
+  "frames": 32,
+  "fps": 24,
+  "loop": true,
+  "quad_m": 3.0,
+  "pivot_from_bottom": 0.081,
+  "pivot_from_left": 0.5,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "+V (flames and embers rise), smoke slight +U"
+ },
+ "T_FX_Dust_Kickup_Loop_01_8x4": {
+  "cols": 8,
+  "rows": 4,
+  "frames": 32,
+  "fps": 24,
+  "loop": true,
+  "quad_m": 6.0,
+  "pivot_from_bottom": 0.101,
+  "pivot_from_left": 0.833,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "-U (dust left behind a vehicle driving +U), low +V. Mirror U when the vehicle drives screen-left"
+ },
+ "T_FX_Fire_Fuel_Loop_01_8x8": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 24,
+  "loop": true,
+  "quad_m": 8.0,
+  "pivot_from_bottom": 0.102,
+  "pivot_from_left": 0.5,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "+V (flames and embers rise), smoke slight +U"
+ },
+ "T_FX_Smoke_Wreck_Loop_01_8x8": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 16,
+  "loop": true,
+  "quad_m": 12.0,
+  "pivot_from_bottom": 0.081,
+  "pivot_from_left": 0.5,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "+V up, slight +U (wind 0.28 m/s); widens with height. Mirror U for wind to the left"
+ },
+ "T_FX_Smoke_Wreck_Smoulder_Loop_01_8x8": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 16,
+  "loop": true,
+  "quad_m": 12.0,
+  "pivot_from_bottom": 0.081,
+  "pivot_from_left": 0.5,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "+V up, +U lean (wind 0.45 m/s). Mirror U for wind to the left"
+ },
+ "T_FX_Fire_Wreck_Large_Loop_01_8x4": {
+  "cols": 8,
+  "rows": 4,
+  "frames": 32,
+  "fps": 24,
+  "loop": true,
+  "quad_m": 6.0,
+  "pivot_from_bottom": 0.081,
+  "pivot_from_left": 0.5,
+  "blend": "alpha (straight alpha PNG)",
+  "drift": "+V (flames and embers rise), smoke slight +U"
+ }
+}

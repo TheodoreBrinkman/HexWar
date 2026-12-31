@@ -1,0 +1,20 @@
+{
+	"_comment": "Visuals for what a unit fires. A unit picks one with \"munition\": \"<id>\" in its unit json (res://data/units/*.json); no munition, or an unknown one, uses energy_bolt. Purely cosmetic - damage and range come from the rules. kind: bolt (glowing ball), tracer (glowing streak), model (a Steelfront model from the MissilesMunitions pack: file = model name, length_m = how long it is drawn - the model is scaled to it - flip = true if it flies backwards). speed = metres per second (flight time is clamped to 0.25 - 1.8 s). arc = height of the lob as a fraction of the distance (0 = straight), arc_min = minimum lob height in metres when arc > 0. trail = none / smoke / fire / tracer. color = team (the firing player's colour) or an html colour. size = bolt radius / tracer thickness in metres. impact = radius in metres of the flash where it lands (0 = none). salvo = projectiles per shot, salvo_gap = seconds between them, spread = metres of scatter around the target for the extra ones.",
+	"munitions": {
+		"energy_bolt": {"kind": "bolt", "size": 0.5, "speed": 100, "color": "team", "trail": "none", "impact": 2.5},
+		"plasma_bolt": {"kind": "bolt", "size": 1.0, "speed": 70, "color": "#7dffb2", "trail": "fire", "impact": 4.0},
+		"tracer": {"kind": "tracer", "size": 0.12, "length_m": 3.0, "speed": 220, "color": "#ffd36b", "trail": "tracer", "impact": 1.2, "salvo": 3, "salvo_gap": 0.06, "spread": 0.8},
+		"autocannon": {"kind": "model", "file": "SM_Mun_Round_Autocannon_01", "length_m": 2.0, "speed": 200, "trail": "tracer", "color": "#ffd36b", "impact": 1.2, "salvo": 3, "salvo_gap": 0.06, "spread": 0.8},
+		"apfsds": {"kind": "model", "file": "SM_Mun_Round_APFSDS_01", "length_m": 3.5, "speed": 260, "trail": "tracer", "color": "#fff0c0", "impact": 2.5},
+		"artillery_shell": {"kind": "model", "file": "SM_Mun_Shell_Artillery_01", "length_m": 2.5, "speed": 70, "arc": 0.45, "arc_min": 10, "trail": "smoke", "impact": 4.0},
+		"mortar_bomb": {"kind": "model", "file": "SM_Mun_Mortar_Bomb_01", "length_m": 1.6, "speed": 45, "arc": 0.7, "arc_min": 14, "trail": "none", "impact": 3.0},
+		"rocket_artillery": {"kind": "model", "file": "SM_Mun_Rocket_Artillery_01", "length_m": 3.5, "speed": 90, "arc": 0.25, "arc_min": 6, "trail": "fire", "impact": 3.0, "salvo": 3, "salvo_gap": 0.12, "spread": 2.0},
+		"rocket_air": {"kind": "model", "file": "SM_Mun_Rocket_Air_01", "length_m": 3.0, "speed": 130, "trail": "fire", "impact": 3.0, "salvo": 2, "salvo_gap": 0.1, "spread": 1.0},
+		"atgm_heli": {"kind": "model", "file": "SM_Mun_ATGM_Heli_01", "length_m": 3.0, "speed": 110, "arc": 0.08, "arc_min": 2, "trail": "smoke", "impact": 3.5},
+		"atgm_wire": {"kind": "model", "file": "SM_Mun_ATGM_Wire_01", "length_m": 2.5, "speed": 100, "trail": "smoke", "impact": 3.5},
+		"sam_short": {"kind": "model", "file": "SM_Mun_SAM_Short_01", "length_m": 3.0, "speed": 140, "arc": 0.1, "arc_min": 3, "trail": "smoke", "impact": 3.0},
+		"aam": {"kind": "model", "file": "SM_Mun_AAM_01", "length_m": 3.2, "speed": 150, "trail": "smoke", "impact": 3.0},
+		"cruise_missile": {"kind": "model", "file": "SM_Mun_CruiseMissile_01", "length_m": 6.0, "speed": 80, "arc": 0.2, "arc_min": 8, "trail": "smoke", "impact": 5.0},
+		"ballistic_missile": {"kind": "model", "file": "SM_Mun_BallisticMissile_02", "length_m": 8.0, "speed": 70, "arc": 1.0, "arc_min": 25, "trail": "fire", "impact": 6.0}
+	}
+}

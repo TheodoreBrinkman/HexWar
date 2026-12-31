@@ -1,0 +1,29 @@
+config: 100x100 = 10000 tiles, renderer=forward_plus, adapter=NVIDIA GeForce RTX 4070 Ti
+build_ms: 40
+first_two_frames_ms: 21
+node_count: 205
+object_count: 2013
+resource_count: 54
+static_mem_mb: 13
+pick_us_each: 5 (hits 500/500)
+reachable_move8_ms: 0.3 (105 tiles)
+reachable_move20_ms: 1.5 (652 tiles)
+reachable_move40_ms: 6.3 (2668 tiles)
+add_marks_ms: 0.1 (652 tiles)
+clear_marks_ms: 0.0
+close_frame_ms: avg=16.7 p95=16.9 max=17.0 (60 fps)
+close_render_ms: gpu=0.95 cpu=0.26
+close_draw_calls: 201
+close_objects: 201
+close_primitives: 1002504
+mid_frame_ms: avg=16.7 p95=17.7 max=18.0 (60 fps)
+mid_render_ms: gpu=4.01 cpu=0.23
+mid_draw_calls: 184
+mid_objects: 184
+mid_primitives: 947448
+far_frame_ms: avg=16.7 p95=17.9 max=24.5 (60 fps)
+far_render_ms: gpu=6.47 cpu=0.16
+far_draw_calls: 56
+far_objects: 56
+far_primitives: 300000
+done: 1

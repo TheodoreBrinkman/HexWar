@@ -1,0 +1,3 @@
+\bGameSetup\.(player_factions|player_names|shape|biome|environment|map_kind|field_layout|forces|current_forces|faction_of|player_name|team_color|team_name)\b
+SceneRouter.setup.$1
+apply

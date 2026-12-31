@@ -1,0 +1,321 @@
+{
+ "_about": "Pack21 group 4 ground marks. Every texture: _D = albedo (sRGB) + straight alpha, _N = tangent-space normal map, OpenGL convention (green = +V; flip green for DirectX / Unreal). 256 px per metre everywhere. Project top-down (decal projector or a quad just above the ground). Strips tile along V.",
+ "T_FX_Crater_Small_Atlas_01_2x2": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 2,
+  "rows": 2,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Crater_Small_Atlas_01_2x2_D.png",
+   "normal": "T_FX_Crater_Small_Atlas_01_2x2_N.png"
+  },
+  "use": "4 small craters (mortar / small shell), 2 x 2 m cells, bowl 0.6 - 1.0 m"
+ },
+ "T_FX_Crater_Medium_01": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Crater_Medium_01_D.png",
+   "normal": "T_FX_Crater_Medium_01_N.png"
+  },
+  "use": "shell crater, bowl ~2 m, rim + ejecta to ~3.7 m"
+ },
+ "T_FX_Crater_Medium_02": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Crater_Medium_02_D.png",
+   "normal": "T_FX_Crater_Medium_02_N.png"
+  },
+  "use": "scorched shell crater (same size)"
+ },
+ "T_FX_Crater_Old_01": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Crater_Old_01_D.png",
+   "normal": "T_FX_Crater_Old_01_N.png"
+  },
+  "use": "old weathered crater (same size), eroded rim, some regrowth"
+ },
+ "T_FX_Crater_Large_01": {
+  "size_m": [
+   8,
+   8
+  ],
+  "px": [
+   2048,
+   2048
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Crater_Large_01_D.png",
+   "normal": "T_FX_Crater_Large_01_N.png"
+  },
+  "use": "bomb / heavy shell crater, bowl ~4.2 m, ejecta to ~7.5 m"
+ },
+ "T_FX_Scorch_Round_01": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Scorch_Round_01_D.png",
+   "normal": "T_FX_Scorch_Round_01_N.png"
+  },
+  "use": "blast scorch with soot rays"
+ },
+ "T_FX_Scorch_Round_02": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Scorch_Round_02_D.png",
+   "normal": "T_FX_Scorch_Round_02_N.png"
+  },
+  "use": "burnt patch with ash (fire, burnt-out wreck)"
+ },
+ "T_FX_Scorch_Large_01": {
+  "size_m": [
+   8,
+   8
+  ],
+  "px": [
+   2048,
+   2048
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Scorch_Large_01_D.png",
+   "normal": "T_FX_Scorch_Large_01_N.png"
+  },
+  "use": "large blast scorch (vehicle / big explosion)"
+ },
+ "T_FX_Scorch_Directional_01": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Scorch_Directional_01_D.png",
+   "normal": "T_FX_Scorch_Directional_01_N.png"
+  },
+  "use": "angled-impact fan, blast towards +V, impact point at V = 0.175"
+ },
+ "T_FX_Scorch_Directional_02": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Scorch_Directional_02_D.png",
+   "normal": "T_FX_Scorch_Directional_02_N.png"
+  },
+  "use": "glancing streak, towards +V, impact point at V = 0.125"
+ },
+ "T_FX_Scorch_Backblast_01": {
+  "size_m": [
+   8,
+   4
+  ],
+  "px": [
+   2048,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Scorch_Backblast_01_D.png",
+   "normal": "T_FX_Scorch_Backblast_01_N.png"
+  },
+  "use": "rocket back-blast burn, blast towards +U, launcher end at U = 0.05"
+ },
+ "T_FX_Pocks_Atlas_01_4x4": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 4,
+  "rows": 4,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Pocks_Atlas_01_4x4_D.png",
+   "normal": "T_FX_Pocks_Atlas_01_4x4_N.png"
+  },
+  "use": "16 pocks, 1 x 1 m cells: 0-7 splinter impacts, 8-11 bullet clusters, 12-15 glancing gouges"
+ },
+ "T_FX_Stain_Oil_01": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Stain_Oil_01_D.png",
+   "normal": "T_FX_Stain_Oil_01_N.png"
+  },
+  "use": "oil / fuel stain (use smoothness ~0.8 inside the alpha)"
+ },
+ "T_FX_Track_Tank_Straight_01": {
+  "size_m": [
+   4,
+   8
+  ],
+  "px": [
+   1024,
+   2048
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": true,
+  "files": {
+   "albedo_alpha": "T_FX_Track_Tank_Straight_01_D.png",
+   "normal": "T_FX_Track_Tank_Straight_01_N.png"
+  },
+  "use": "Pack01 Tank Heavy 01 tracks: 0.62 m wide, gauge 2.78 m; tiles along V every 8 m"
+ },
+ "T_FX_Track_Tank_Turn_01": {
+  "size_m": [
+   8,
+   8
+  ],
+  "px": [
+   2048,
+   2048
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Track_Tank_Turn_01_D.png",
+   "normal": "T_FX_Track_Tank_Turn_01_N.png"
+  },
+  "use": "90 deg right turn of the tank strip, R 5.09 m (mirror U for left)",
+  "turn": {
+   "centre_line_radius_m": 5.093,
+   "entry": "bottom edge, heading +V, centre line at U = 0.364 (2.91 m)",
+   "exit": "right edge, heading +U, centre line at V = 0.636 (5.09 m)",
+   "note": "centre-line arc = 8 m, so the tread phase matches the straight strip at both seams"
+  }
+ },
+ "T_FX_Track_Tyre_Straight_01": {
+  "size_m": [
+   4,
+   4
+  ],
+  "px": [
+   1024,
+   1024
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": true,
+  "files": {
+   "albedo_alpha": "T_FX_Track_Tyre_Straight_01_D.png",
+   "normal": "T_FX_Track_Tyre_Straight_01_N.png"
+  },
+  "use": "Pack02 Utility 4x4 tyres: 0.32 m wide, track 1.83 m; tiles along V every 4 m"
+ },
+ "T_FX_Track_Tyre_Turn_01": {
+  "size_m": [
+   8,
+   8
+  ],
+  "px": [
+   2048,
+   2048
+  ],
+  "cols": 1,
+  "rows": 1,
+  "tiles_along_v": false,
+  "files": {
+   "albedo_alpha": "T_FX_Track_Tyre_Turn_01_D.png",
+   "normal": "T_FX_Track_Tyre_Turn_01_N.png"
+  },
+  "use": "90 deg right turn of the tyre strip, R 5.09 m (mirror U for left)",
+  "turn": {
+   "centre_line_radius_m": 5.093,
+   "entry": "bottom edge, heading +V, centre line at U = 0.364 (2.91 m)",
+   "exit": "right edge, heading +U, centre line at V = 0.636 (5.09 m)",
+   "note": "centre-line arc = 8 m, so the tread phase matches the straight strip at both seams"
+  }
+ }
+}

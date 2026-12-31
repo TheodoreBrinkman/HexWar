@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/battle/pause_menu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="panel_style"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.03, 0.06, 0.1, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.45, 0.58, 1)
+
+[node name="PauseMenu" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("panel_style")
+
+[node name="Holder" type="VBoxContainer" parent="Center/Panel"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Center/Panel/Holder"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "PAUSED"
+
+[node name="MainPage" type="VBoxContainer" parent="Center/Panel/Holder"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResumeButton" type="Button" parent="Center/Panel/Holder/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+alignment = 0
+
+[node name="SaveButton" type="Button" parent="Center/Panel/Holder/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save Game"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Center/Panel/Holder/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Settings"
+alignment = 0
+
+[node name="MainMenuButton" type="Button" parent="Center/Panel/Holder/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Main Menu"
+alignment = 0
+
+[node name="StatusLabel" type="Label" parent="Center/Panel/Holder/MainPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="ConfirmPage" type="VBoxContainer" parent="Center/Panel/Holder"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ConfirmText" type="Label" parent="Center/Panel/Holder/ConfirmPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ConfirmSaveButton" type="Button" parent="Center/Panel/Holder/ConfirmPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save and exit"
+alignment = 0
+
+[node name="ConfirmExitButton" type="Button" parent="Center/Panel/Holder/ConfirmPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit without saving"
+alignment = 0
+
+[node name="ConfirmCancelButton" type="Button" parent="Center/Panel/Holder/ConfirmPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"
+alignment = 0
+
+[node name="ConfirmStatus" type="Label" parent="Center/Panel/Holder/ConfirmPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="SavePage" type="VBoxContainer" parent="Center/Panel/Holder"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NameLabel" type="Label" parent="Center/Panel/Holder/SavePage"]
+layout_mode = 2
+text = "Name this save:"
+
+[node name="NameEdit" type="LineEdit" parent="Center/Panel/Holder/SavePage"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Save name"
+
+[node name="SaveGoButton" type="Button" parent="Center/Panel/Holder/SavePage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save"
+alignment = 0
+
+[node name="SaveCancelButton" type="Button" parent="Center/Panel/Holder/SavePage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"
+alignment = 0
+
+[node name="SaveStatus" type="Label" parent="Center/Panel/Holder/SavePage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="ListLabel" type="Label" parent="Center/Panel/Holder/SavePage"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 14
+text = "Existing saves (click to replace):"
+
+[node name="ListScroll" type="ScrollContainer" parent="Center/Panel/Holder/SavePage"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="SaveList" type="VBoxContainer" parent="Center/Panel/Holder/SavePage/ListScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="SettingsHolder" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsDim" type="ColorRect" parent="SettingsHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.07, 1)

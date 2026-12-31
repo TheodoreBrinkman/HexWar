@@ -1,0 +1,84 @@
+{
+ "_about": "Flipbook metadata for Pack21 Battle FX group 3 (muzzle flashes). Each sheet comes as _Add (additive, black background, RGB = light, alpha = brightness) and _Alpha (straight alpha). Frames left-to-right, top-to-bottom. Side view: bore along +U, muzzle at pivot_from_left / pivot_from_bottom. One shot = frames_per_shot frames; variants follow each other (variant v starts at frame v * frames_per_shot).",
+ "FX_Muzzle_Tank_01": {
+  "cols": 4,
+  "rows": 2,
+  "frames": 8,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 7.5,
+  "pivot_from_left": 0.18,
+  "pivot_from_bottom": 0.5,
+  "frames_per_shot": 8,
+  "variants": 1,
+  "files": {
+   "additive": "T_FX_Muzzle_Tank_01_4x2_Add.png",
+   "alpha": "T_FX_Muzzle_Tank_01_4x2_Alpha.png"
+  },
+  "drift": "+U (along the bore); the smoke ring drifts +U and widens",
+  "mesh": "SM_FX_Muzzle_Tank_01",
+  "view": "side view, bore along +U",
+  "note": "quad 7.5 m since the 20 Nov fold-in (was 5.0): the flash is 1.5x larger relative to the barrel"
+ },
+ "FX_Muzzle_Autocannon_01": {
+  "cols": 4,
+  "rows": 2,
+  "frames": 8,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 1.6,
+  "pivot_from_left": 0.12,
+  "pivot_from_bottom": 0.5,
+  "frames_per_shot": 4,
+  "variants": 2,
+  "files": {
+   "additive": "T_FX_Muzzle_Autocannon_01_4x2_Add.png",
+   "alpha": "T_FX_Muzzle_Autocannon_01_4x2_Alpha.png"
+  },
+  "drift": "+U (along the bore)",
+  "mesh": "SM_FX_Muzzle_Autocannon_01",
+  "view": "side view, bore along +U"
+ },
+ "FX_Muzzle_MG_01": {
+  "cols": 4,
+  "rows": 4,
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 0.8,
+  "pivot_from_left": 0.15,
+  "pivot_from_bottom": 0.5,
+  "frames_per_shot": 4,
+  "variants": 4,
+  "files": {
+   "additive": "T_FX_Muzzle_MG_01_4x4_Add.png",
+   "alpha": "T_FX_Muzzle_MG_01_4x4_Alpha.png"
+  },
+  "drift": "+U (along the bore)",
+  "mesh": "SM_FX_Muzzle_MG_01",
+  "view": "side view, bore along +U",
+  "play_frames_per_shot": 3,
+  "playback": "per shot play frames 4v, 4v+1, 4v+2 (v = variant 0..3 = row) at 30 fps (0.1 s), then hide; frame 4v+3 is empty (end state) - it may be played as a 4th frame"
+ },
+ "FX_Muzzle_Backblast_01": {
+  "cols": 4,
+  "rows": 4,
+  "frames": 16,
+  "fps": 24,
+  "loop": false,
+  "quad_m": 7.0,
+  "pivot_from_left": 0.1,
+  "pivot_from_bottom": 0.5,
+  "frames_per_shot": 16,
+  "variants": 1,
+  "files": {
+   "additive": "T_FX_Muzzle_Backblast_01_4x4_Add.png",
+   "alpha": "T_FX_Muzzle_Backblast_01_4x4_Alpha.png"
+  },
+  "drift": "+U (away from the tube exit, i.e. backwards); the cloud widens",
+  "mesh": "SM_FX_Muzzle_Backblast_01",
+  "view": "side view, bore along +U",
+  "ground_from_bottom": 0.143,
+  "playback": "ground-hugging dust skirt along the frame bottom: the ground is 2.5 m below the tube exit. Use the vertical card plane (or the 0 deg plane) for the skirt; last frame < 1 % of the peak coverage"
+ }
+}

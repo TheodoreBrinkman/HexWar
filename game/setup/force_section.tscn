@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/setup/force_section.gd" id="1_script"]
+
+[node name="ForceSection" type="VBoxContainer"]
+theme_override_constants/separation = 0
+script = ExtResource("1_script")
+
+[node name="HeaderRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HeaderButton" type="Button" parent="HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TreeHeaderButton"
+alignment = 0
+flat = true
+
+[node name="CountLabel" type="Label" parent="HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TreeCountLabel"
+
+[node name="Indent" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 14
+
+[node name="Content" type="VBoxContainer" parent="Indent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0

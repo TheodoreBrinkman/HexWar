@@ -1,0 +1,5 @@
+{
+	"munitions": {
+		"example_green_tracer": {"kind": "tracer", "size": 0.12, "length_m": 2.5, "speed": 220, "color": "#55ff77", "trail": "tracer", "impact": 1.5}
+	}
+}

@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://chnomki6rq1j3"]
+
+[ext_resource type="Theme" uid="uid://hsm6vthkf4u7" path="res://ui/theme/hexwar_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://cnqwhk50i61hr" path="res://ui/main_menu/main_menu.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://cixl80xt4nm71" path="res://ui/main_menu/hex_background.gd" id="3_hexbg"]
+
+[node name="MainMenu" type="Control" unique_id=869127983]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="HexBackground" type="Control" parent="." unique_id=1638454363]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_hexbg")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=664807683]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
+
+[node name="Scroll" type="ScrollContainer" parent="Margin" unique_id=37982720]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Column" type="VBoxContainer" parent="Margin/Scroll" unique_id=529074101]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Margin/Scroll/Column" unique_id=112110133]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "HEXWAR"
+
+[node name="Subtitle" type="Label" parent="Margin/Scroll/Column" unique_id=1990918727]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubtitleLabel"
+text = "TACTICAL COMMAND INTERFACE"
+
+[node name="Spacer" type="Control" parent="Margin/Scroll/Column" unique_id=908754442]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="Buttons" type="GridContainer" parent="Margin/Scroll/Column" unique_id=1241504688]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="QuickPlayButton" type="Button" parent="Margin/Scroll/Column/Buttons" unique_id=1905770065]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quick Play"
+alignment = 0
+
+[node name="MultiplayerButton" type="Button" parent="Margin/Scroll/Column/Buttons" unique_id=1443120737]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Multiplayer"
+alignment = 0
+
+[node name="LoadButton" type="Button" parent="Margin/Scroll/Column/Buttons" unique_id=770701588]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Load Game"
+alignment = 0
+
+[node name="CampaignsButton" type="Button" parent="Margin/Scroll/Column/Buttons" unique_id=1976364071]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Campaigns"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Margin/Scroll/Column/Buttons" unique_id=108943253]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Settings"
+alignment = 0
+
+[node name="CreditsButton" type="Button" parent="Margin/Scroll/Column/Buttons" unique_id=1449311206]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+alignment = 0
+
+[node name="ExitButton" type="Button" parent="Margin/Scroll/Column/Buttons" unique_id=1689177901]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit"
+alignment = 0
+
+[node name="FillSpace" type="Control" parent="Margin/Scroll/Column" unique_id=997033256]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VersionLabel" type="Label" parent="Margin/Scroll/Column" unique_id=1319556318]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"VersionLabel"
+text = "v0.1.0"

@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/battle/unit_card.gd" id="1_script"]
+[ext_resource type="Theme" path="res://game/battle/unit_card_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://game/battle/card_art.gd" id="3_art"]
+[ext_resource type="PackedScene" path="res://game/battle/card_stat_row.tscn" id="4_row"]
+[ext_resource type="Script" path="res://game/battle/pip_grid.gd" id="5_pips"]
+
+[sub_resource type="StyleBoxFlat" id="frame_style"]
+resource_local_to_scene = true
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="UnitCard" type="Control"]
+clip_contents = true
+custom_minimum_size = Vector2(272, 196)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Art" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_art")
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 180.0
+offset_bottom = 32.0
+theme_type_variation = &"CardDarkLabel"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+[node name="TypeLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 6.0
+offset_right = 262.0
+offset_bottom = 19.0
+theme_type_variation = &"CardLightLabel"
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ClassLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 172.0
+offset_top = 17.0
+offset_right = 262.0
+offset_bottom = 43.0
+theme_type_variation = &"CardDarkLabel"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 34.0
+offset_right = 180.0
+offset_bottom = 47.0
+theme_type_variation = &"CardLightLabel"
+theme_override_colors/font_color = Color(1, 0.55, 0.5, 1)
+theme_override_font_sizes/font_size = 10
+vertical_alignment = 1
+
+[node name="Stats" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 53.0
+offset_right = 180.0
+offset_bottom = 149.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="StatM" parent="Stats" instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="StatF" parent="Stats" instance=ExtResource("4_row")]
+layout_mode = 2
+stat = "f"
+
+[node name="StatA" parent="Stats" instance=ExtResource("4_row")]
+layout_mode = 2
+stat = "a"
+
+[node name="StatD" parent="Stats" instance=ExtResource("4_row")]
+layout_mode = 2
+stat = "d"
+
+[node name="DamageLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 141.0
+offset_right = 95.0
+offset_bottom = 153.0
+theme_type_variation = &"CardLightLabel"
+theme_override_font_sizes/font_size = 9
+text = "TOTAL DAMAGE"
+vertical_alignment = 1
+
+[node name="DamageBar" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 97.0
+offset_top = 140.0
+offset_right = 97.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+script = ExtResource("5_pips")
+pip_size = 11.0
+rows = 1
+
+[node name="Abilities" type="HFlowContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 156.0
+offset_right = 204.0
+offset_bottom = 188.0
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = -1
+
+[node name="Tokens" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 172.0
+offset_right = -10.0
+offset_bottom = 184.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Frame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame_style")

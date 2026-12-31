@@ -1,0 +1,80 @@
+{
+ "_about": "Flipbook metadata for Pack21 Battle FX group 1. Frames run left-to-right, top-to-bottom, frame 0 top-left. Straight (non-premultiplied) alpha, sRGB colour. pivot_from_bottom = where the ground / burst centre sits, as a fraction of the frame height from the bottom edge. quad_m = width and height of the square billboard in metres.",
+ "T_FX_Explosion_Hit_Small_01_4x4.png": {
+  "cols": 4,
+  "rows": 4,
+  "frames": 16,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 1.4,
+  "pivot_from_bottom": 0.086,
+  "blend": "alpha",
+  "drift": "none (one-shot burst, random flip U is fine)"
+ },
+ "T_FX_Explosion_Tank_01_8x8.png": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 8.0,
+  "pivot_from_bottom": 0.102,
+  "blend": "alpha",
+  "drift": "+V (smoke rises), slight +U (wind 0.25 m/s); random flip U is fine"
+ },
+ "T_FX_Explosion_Vehicle_01_8x8.png": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 12.0,
+  "pivot_from_bottom": 0.098,
+  "blend": "alpha",
+  "drift": "+V (fireball and smoke rise), no wind; random flip U is fine"
+ },
+ "T_FX_Explosion_Tank_02_8x8.png": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 8.0,
+  "pivot_from_bottom": 0.102,
+  "blend": "alpha",
+  "drift": "+V (smoke rises), slight +U (wind 0.4 m/s), jets lean to one side; random flip U is fine"
+ },
+ "T_FX_Explosion_Vehicle_02_8x8.png": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 12.0,
+  "pivot_from_bottom": 0.098,
+  "blend": "alpha",
+  "drift": "+V (column and mushroom rise), no wind; random flip U is fine"
+ },
+ "T_FX_Explosion_Large_01_8x8.png": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 20,
+  "loop": false,
+  "quad_m": 24.0,
+  "pivot_from_bottom": 0.098,
+  "blend": "alpha",
+  "drift": "+V (mushroom rises), no wind; random flip U is fine"
+ },
+ "T_FX_Explosion_Airburst_01_8x8.png": {
+  "cols": 8,
+  "rows": 8,
+  "frames": 64,
+  "fps": 30,
+  "loop": false,
+  "quad_m": 10.0,
+  "pivot_from_bottom": 0.5,
+  "blend": "alpha",
+  "drift": "slight +V, slight +U (wind 0.3 m/s); random flip U / rotation is fine"
+ }
+}

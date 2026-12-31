@@ -1,0 +1,15 @@
+{
+	"id": "example_mod",
+	"name": "Example Mod",
+	"version": "1.0.0",
+	"author": "HexWar",
+	"description": "Adds Scout Bike and Heavy Bike units to Concord, the Crystal Field terrain tile and the Crystal Spire battlefield piece. Needs Example Core for the green tracer. Copy this folder to start your own mod.",
+	"min_game_version": "0.0.0",
+	"priority": 0,
+	"overrides": false,
+	"dependencies": {"example_core": ">=1.0.0"},
+	"munitions": ["munitions.json"],
+	"terrain": ["terrain.json"],
+	"field_pieces": ["field_pieces.json"],
+	"faction_units": {"concord": "units.json"}
+}

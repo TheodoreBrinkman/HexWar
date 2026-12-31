@@ -1,0 +1,17 @@
+{
+	"_comment": "Factions players can choose in Quick Play. Each entry: name, description, symbol (a res:// image, SVG or PNG) and colors (primary = the color of the faction's units and UI, secondary = trim; \"#rrggbb\"). The key is the file name of the faction's own units, res://data/units/<key>.json, in the same format as generic.json; those units are added to the choices of any player who picks the faction, on top of the generic units. The two factions below are PLACEHOLDERS: edit or replace them.",
+	"factions": {
+		"concord": {
+			"name": "Terran Concord",
+			"description": "Placeholder. A disciplined combined-arms coalition that favours heavy armour and fast hover skirmishers.",
+			"symbol": "res://data/factions/concord.svg",
+			"colors": {"primary": "#2f7fdf", "secondary": "#d4dcea"}
+		},
+		"reavers": {
+			"name": "Free Reavers",
+			"description": "Placeholder. Raiders and mercenaries who rely on speed, jump jets and getting in close.",
+			"symbol": "res://data/factions/reavers.svg",
+			"colors": {"primary": "#d9552b", "secondary": "#2b2b30"}
+		}
+	}
+}

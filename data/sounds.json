@@ -1,0 +1,98 @@
+{
+	"_comment": "Sound effects (see game/units/sound_fx.gd). Each sound may name a \"file\" (wav/ogg/mp3, e.g. res://assets/audio/cannon.wav) - used when it exists - and/or a \"synth\" recipe that is generated in code, so there is sound before recordings are added. To replace a synthesized sound with a recording, just set its \"file\". volume_db, pitch_var (random pitch +/-), max_distance and unit_size (metres) shape how it carries. A looping sound (units' movement) has synth.loop = true; idle_db (optional) keeps it quietly playing while the unit is stationary (helicopter rotors). movement maps a movement type to its loop (a unit json can override with \"move_sound\": id, or \"none\"); munitions maps a munition id (munitions.json) to its fire and impact sounds (a munition may override with fire_sound / impact_sound).",
+	"movement": {"tracked": "engine_tracked", "wheeled": "engine_wheeled", "hover": "hover", "omnidirectional": "engine_heli", "walker": "footsteps_heavy", "infantry": "footsteps_light"},
+	"munitions": {
+		"energy_bolt": {"fire": "zap", "impact": "impact_energy"},
+		"plasma_bolt": {"fire": "plasma_fire", "impact": "impact_large"},
+		"tracer": {"fire": "rifle_crack", "impact": "impact_small"},
+		"autocannon": {"fire": "autocannon", "impact": "impact_small"},
+		"apfsds": {"fire": "tank_cannon", "impact": "impact_large"},
+		"artillery_shell": {"fire": "artillery_boom", "impact": "impact_large"},
+		"mortar_bomb": {"fire": "mortar_thump", "impact": "impact_large"},
+		"rocket_artillery": {"fire": "rocket_whoosh", "impact": "impact_large"},
+		"rocket_air": {"fire": "rocket_whoosh", "impact": "impact_large"},
+		"atgm_heli": {"fire": "missile_launch", "impact": "impact_large"},
+		"atgm_wire": {"fire": "missile_launch", "impact": "impact_large"},
+		"sam_short": {"fire": "missile_launch", "impact": "impact_small"},
+		"aam": {"fire": "missile_launch", "impact": "impact_small"},
+		"cruise_missile": {"fire": "missile_launch", "impact": "impact_large"},
+		"ballistic_missile": {"fire": "ballistic_launch", "impact": "explosion"}
+	},
+	"sounds": {
+		"zap": {"file": "", "volume_db": -2, "synth": {"length": 0.3, "layers": [
+			{"type": "sine", "f0": 2400, "f1": 500, "sweep": 0.25, "decay": 0.08, "gain": 0.6},
+			{"type": "sine", "f0": 1200, "f1": 250, "sweep": 0.25, "decay": 0.1, "gain": 0.4},
+			{"type": "noise", "lp": 6000, "decay": 0.02, "gain": 0.3}]}},
+		"plasma_fire": {"file": "", "synth": {"length": 0.5, "layers": [
+			{"type": "sine", "f0": 300, "f1": 90, "sweep": 0.4, "decay": 0.2, "gain": 0.8},
+			{"type": "square", "f0": 150, "f1": 60, "sweep": 0.4, "decay": 0.2, "gain": 0.3},
+			{"type": "noise", "lp0": 3000, "lp1": 400, "sweep": 0.4, "decay": 0.15, "gain": 0.5}]}},
+		"rifle_crack": {"file": "", "volume_db": -4, "max_distance": 350, "synth": {"length": 0.2, "layers": [
+			{"type": "noise", "lp": 7000, "attack": 0.0005, "decay": 0.02, "gain": 1.0},
+			{"type": "noise", "lp": 1500, "decay": 0.06, "gain": 0.5},
+			{"type": "sine", "f0": 180, "f1": 70, "sweep": 0.05, "decay": 0.03, "gain": 0.5}]}},
+		"autocannon": {"file": "", "volume_db": -3, "synth": {"length": 0.25, "layers": [
+			{"type": "noise", "lp": 4500, "attack": 0.0005, "decay": 0.03, "gain": 0.9},
+			{"type": "sine", "f0": 120, "f1": 60, "sweep": 0.08, "decay": 0.05, "gain": 0.7}]}},
+		"tank_cannon": {"file": "", "synth": {"length": 0.8, "layers": [
+			{"type": "noise", "lp0": 5000, "lp1": 300, "sweep": 0.3, "attack": 0.0005, "decay": 0.08, "gain": 1.0},
+			{"type": "sine", "f0": 90, "f1": 35, "sweep": 0.35, "decay": 0.15, "gain": 1.2},
+			{"type": "noise", "lp": 800, "delay": 0.01, "decay": 0.25, "gain": 0.6}]}},
+		"artillery_boom": {"file": "", "volume_db": 2, "max_distance": 700, "synth": {"length": 1.2, "layers": [
+			{"type": "noise", "lp0": 2500, "lp1": 150, "sweep": 0.6, "attack": 0.0005, "decay": 0.2, "gain": 1.0},
+			{"type": "sine", "f0": 60, "f1": 28, "sweep": 0.6, "decay": 0.3, "gain": 1.3}]}},
+		"mortar_thump": {"file": "", "synth": {"length": 0.5, "layers": [
+			{"type": "sine", "f0": 110, "f1": 45, "sweep": 0.25, "decay": 0.08, "gain": 1.0},
+			{"type": "noise", "lp": 1200, "decay": 0.06, "gain": 0.5}]}},
+		"rocket_whoosh": {"file": "", "volume_db": -3, "synth": {"length": 0.9, "layers": [
+			{"type": "noise", "lp0": 600, "lp1": 3500, "sweep": 0.6, "attack": 0.08, "decay": 0.4, "gain": 0.9},
+			{"type": "noise", "lp": 300, "decay": 0.5, "gain": 0.6}]}},
+		"missile_launch": {"file": "", "volume_db": -3, "synth": {"length": 1.0, "layers": [
+			{"type": "noise", "lp0": 1500, "lp1": 5000, "sweep": 0.7, "attack": 0.05, "decay": 0.5, "gain": 0.8},
+			{"type": "sine", "f0": 200, "f1": 120, "sweep": 0.5, "decay": 0.4, "gain": 0.3}]}},
+		"ballistic_launch": {"file": "", "volume_db": 2, "max_distance": 800, "synth": {"length": 1.6, "layers": [
+			{"type": "noise", "lp0": 400, "lp1": 2500, "sweep": 1.2, "attack": 0.2, "decay": 0.8, "gain": 1.0},
+			{"type": "sine", "f0": 50, "f1": 30, "sweep": 1.2, "decay": 0.6, "gain": 1.0}]}},
+		"impact_small": {"file": "", "volume_db": -2, "synth": {"length": 0.35, "layers": [
+			{"type": "noise", "lp0": 4000, "lp1": 400, "sweep": 0.2, "attack": 0.0005, "decay": 0.06, "gain": 1.0},
+			{"type": "sine", "f0": 120, "f1": 50, "sweep": 0.15, "decay": 0.05, "gain": 0.6}]}},
+		"impact_large": {"file": "", "volume_db": 1, "max_distance": 600, "synth": {"length": 0.9, "layers": [
+			{"type": "noise", "lp0": 3000, "lp1": 150, "sweep": 0.5, "attack": 0.0005, "decay": 0.18, "gain": 1.0},
+			{"type": "sine", "f0": 70, "f1": 30, "sweep": 0.5, "decay": 0.25, "gain": 1.2}]}},
+		"impact_energy": {"file": "", "synth": {"length": 0.3, "layers": [
+			{"type": "noise", "lp": 8000, "attack": 0.0005, "decay": 0.03, "gain": 0.6},
+			{"type": "sine", "f0": 1500, "f1": 300, "sweep": 0.15, "decay": 0.05, "gain": 0.6}]}},
+		"explosion": {"file": "", "volume_db": 3, "max_distance": 800, "synth": {"length": 1.6, "layers": [
+			{"type": "noise", "lp0": 3500, "lp1": 100, "sweep": 1.2, "attack": 0.0005, "decay": 0.35, "gain": 1.0},
+			{"type": "sine", "f0": 55, "f1": 22, "sweep": 1.2, "decay": 0.5, "gain": 1.4}]}},
+		"crash": {"file": "", "volume_db": 1, "synth": {"length": 0.7, "layers": [
+			{"type": "noise", "lp0": 2500, "lp1": 200, "sweep": 0.5, "attack": 0.0005, "decay": 0.15, "gain": 1.0},
+			{"type": "sine", "f0": 80, "f1": 40, "sweep": 0.4, "decay": 0.2, "gain": 1.0}]}},
+
+		"engine_tracked": {"file": "", "volume_db": -6, "synth": {"length": 1.0, "loop": true, "layers": [
+			{"type": "saw", "f0": 38, "attack": 0.001, "gain": 0.7},
+			{"type": "saw", "f0": 57, "attack": 0.001, "gain": 0.4},
+			{"type": "noise", "lp": 300, "attack": 0.001, "gain": 0.6},
+			{"type": "noise", "lp": 2500, "repeat": 0.125, "decay": 0.02, "gain": 0.3}]}},
+		"engine_wheeled": {"file": "", "volume_db": -7, "synth": {"length": 1.0, "loop": true, "layers": [
+			{"type": "saw", "f0": 72, "attack": 0.001, "gain": 0.7, "am_hz": 12, "am_depth": 0.3},
+			{"type": "square", "f0": 36, "attack": 0.001, "gain": 0.5},
+			{"type": "noise", "lp": 900, "attack": 0.001, "gain": 0.3}]}},
+		"engine_heli": {"file": "", "volume_db": -6, "idle_db": -12, "max_distance": 450, "synth": {"length": 1.0, "loop": true, "layers": [
+			{"type": "noise", "lp": 700, "repeat": 0.0625, "attack": 0.004, "decay": 0.02, "gain": 1.0},
+			{"type": "sine", "f0": 64, "attack": 0.001, "gain": 0.5},
+			{"type": "noise", "lp": 3500, "attack": 0.001, "gain": 0.12}]}},
+		"hover": {"file": "", "volume_db": -8, "idle_db": -16, "synth": {"length": 1.0, "loop": true, "layers": [
+			{"type": "sine", "f0": 220, "attack": 0.001, "gain": 0.3},
+			{"type": "saw", "f0": 110, "attack": 0.001, "gain": 0.25},
+			{"type": "noise", "lp0": 3000, "attack": 0.001, "gain": 0.35, "am_hz": 3, "am_depth": 0.15}]}},
+		"footsteps_heavy": {"file": "", "volume_db": -2, "synth": {"length": 1.0, "loop": true, "layers": [
+			{"type": "sine", "f0": 70, "f1": 35, "sweep": 0.15, "repeat": 0.5, "attack": 0.002, "decay": 0.06, "gain": 1.2},
+			{"type": "noise", "lp": 900, "repeat": 0.5, "attack": 0.001, "decay": 0.05, "gain": 0.7},
+			{"type": "sine", "f0": 62, "f1": 32, "sweep": 0.15, "repeat": 0.5, "delay": 0.25, "attack": 0.002, "decay": 0.06, "gain": 1.0},
+			{"type": "noise", "lp": 800, "repeat": 0.5, "delay": 0.25, "attack": 0.001, "decay": 0.05, "gain": 0.6}]}},
+		"footsteps_light": {"file": "", "volume_db": -10, "max_distance": 200, "synth": {"length": 1.0, "loop": true, "layers": [
+			{"type": "noise", "lp": 2500, "repeat": 0.25, "attack": 0.001, "decay": 0.025, "gain": 0.5},
+			{"type": "sine", "f0": 140, "f1": 80, "sweep": 0.05, "repeat": 0.25, "attack": 0.001, "decay": 0.02, "gain": 0.3}]}}
+	}
+}

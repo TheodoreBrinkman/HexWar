@@ -1,0 +1,13 @@
+{
+	"pieces": {
+		"example_crystal_spire": {
+			"name": "Crystal Spire",
+			"kind": "structure",
+			"footprint": "circle",
+			"radius": 3.5,
+			"height": 14,
+			"color": [0.6, 0.45, 0.9],
+			"decor": [{"shape": "cone", "fill": false, "count": 1, "radius": 3.5, "height": 14, "color": [0.7, 0.5, 0.95]}]
+		}
+	}
+}

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/setup/force_unit_row.gd" id="1_script"]
+
+[node name="ForceUnitRow" type="HBoxContainer"]
+theme_override_constants/separation = 2
+script = ExtResource("1_script")
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = ""
+theme_type_variation = &"TreeRowLabel"
+
+[node name="MinusButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TreeButton"
+text = "-"
+flat = true
+
+[node name="CountLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_type_variation = &"TreeRowLabel"
+text = "0"
+horizontal_alignment = 1
+
+[node name="PlusButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 0)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TreeButton"
+text = "+"
+flat = true

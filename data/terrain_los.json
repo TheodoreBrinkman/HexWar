@@ -1,0 +1,21 @@
+{
+	"_comment": "How each terrain affects line of sight (rulebook LOS characteristics). Ground is always Solid: any hex whose ground (elevation) is higher than the line blocks it, so hills and mountains are groups of elevated hexes, not terrain types. open: no extra effect. foliage: see-through, +1 to the effective range per inch along the line within foliage_m of the ground, 6 inches blocks the shot. open structure: partial cover to anything in or behind it. Values come from terrain.gd (los / foliage_m); this file documents them.",
+	"plains": "open",
+	"forest": "foliage",
+	"scrub": "foliage",
+	"rubble": "open",
+	"shallows": "open",
+	"deep_water": "open",
+	"creek": "open",
+	"river": "open",
+	"swamp": "open",
+	"desert": "open",
+	"shifting_sand": "open",
+	"badlands": "open",
+	"snow": "open",
+	"ice": "open",
+	"crevasse": "open",
+	"beach": "open",
+	"ruins": "open structure (partial cover)",
+	"crater": "open"
+}

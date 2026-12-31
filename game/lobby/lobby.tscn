@@ -1,0 +1,307 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/lobby/lobby.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/hexwar_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://ui/main_menu/hex_background.gd" id="3_hexbg"]
+[ext_resource type="PackedScene" path="res://ui/common/labelled_field.tscn" id="4_field"]
+[ext_resource type="PackedScene" path="res://ui/env_picker.tscn" id="5_env"]
+[ext_resource type="PackedScene" path="res://game/setup/force_editor.tscn" id="6_force"]
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="HexBackground" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_hexbg")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="Root" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Margin/Root"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "MULTIPLAYER"
+
+[node name="ConnectPanel" type="VBoxContainer" parent="Margin/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="ConnectScroll" type="ScrollContainer" parent="Margin/Root/ConnectPanel"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Form" type="VBoxContainer" parent="Margin/Root/ConnectPanel/ConnectScroll"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="NameField" parent="Margin/Root/ConnectPanel/ConnectScroll/Form" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Your name"
+
+[node name="NameEdit" type="LineEdit" parent="Margin/Root/ConnectPanel/ConnectScroll/Form/NameField"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TransportField" parent="Margin/Root/ConnectPanel/ConnectScroll/Form" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Connection"
+
+[node name="TransportOption" type="OptionButton" parent="Margin/Root/ConnectPanel/ConnectScroll/Form/TransportField"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 1
+item_count = 2
+popup/item_0/text = "Steam (friends, no port forwarding)"
+popup/item_0/id = 0
+popup/item_1/text = "Direct connection (LAN / IP address)"
+popup/item_1/id = 1
+
+[node name="AddressField" parent="Margin/Root/ConnectPanel/ConnectScroll/Form" instance=ExtResource("4_field")]
+unique_name_in_owner = true
+layout_mode = 2
+caption = "Host address (to join a game)"
+
+[node name="AddressEdit" type="LineEdit" parent="Margin/Root/ConnectPanel/ConnectScroll/Form/AddressField"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PortField" parent="Margin/Root/ConnectPanel/ConnectScroll/Form" instance=ExtResource("4_field")]
+unique_name_in_owner = true
+layout_mode = 2
+caption = "Port (UDP)"
+
+[node name="PortSpin" type="SpinBox" parent="Margin/Root/ConnectPanel/ConnectScroll/Form/PortField"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1024.0
+max_value = 65535.0
+value = 1024.0
+
+[node name="Hint" type="Label" parent="Margin/Root/ConnectPanel/ConnectScroll/Form"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "Steam: host, then invite friends from the lobby (or friends can accept your Steam invite). Direct: every player's UDP port must be reachable (LAN, VPN or forwarded). If the host drops out, the next player in line takes over automatically."
+autowrap_mode = 3
+
+[node name="ConnectStatus" type="Label" parent="Margin/Root/ConnectPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.45, 1)
+autowrap_mode = 3
+
+[node name="ConnectButtons" type="HBoxContainer" parent="Margin/Root/ConnectPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HostButton" type="Button" parent="Margin/Root/ConnectPanel/ConnectButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Host a game"
+
+[node name="JoinButton" type="Button" parent="Margin/Root/ConnectPanel/ConnectButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Join a game"
+
+[node name="ConnectBackButton" type="Button" parent="Margin/Root/ConnectPanel/ConnectButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="LobbyPanel" type="VBoxContainer" parent="Margin/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="LobbyScroll" type="ScrollContainer" parent="Margin/Root/LobbyPanel"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Margin/Root/LobbyPanel/LobbyScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Rules" type="HFlowContainer" parent="Margin/Root/LobbyPanel/LobbyScroll/Content"]
+layout_mode = 2
+theme_override_constants/h_separation = 22
+
+[node name="BattlefieldField" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Battlefield"
+
+[node name="ShapeOption" type="OptionButton" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules/BattlefieldField"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TerrainField" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Terrain"
+
+[node name="BiomeOption" type="OptionButton" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules/TerrainField"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EnvPicker" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules" instance=ExtResource("5_env")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TableField" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Smooth terrain"
+
+[node name="TableBox" type="HBoxContainer" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules/TableField"]
+layout_mode = 2
+
+[node name="FieldCheck" type="CheckBox" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules/TableField/TableBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Height-map table"
+
+[node name="FieldEditButton" type="Button" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules/TableField/TableBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit table..."
+
+[node name="BudgetField" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Class budget per force"
+
+[node name="BudgetSpin" type="SpinBox" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules/BudgetField"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 99.0
+value = 1.0
+
+[node name="MinField" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Min elements"
+
+[node name="MinSpin" type="SpinBox" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules/MinField"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 30.0
+value = 1.0
+
+[node name="MaxField" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Max elements"
+
+[node name="MaxSpin" type="SpinBox" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Rules/MaxField"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 30.0
+value = 1.0
+
+[node name="ModsLabel" type="Label" parent="Margin/Root/LobbyPanel/LobbyScroll/Content"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "Mods for this game (players download them from the host)"
+
+[node name="ModsBox" type="HFlowContainer" parent="Margin/Root/LobbyPanel/LobbyScroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 18
+
+[node name="Columns" type="HBoxContainer" parent="Margin/Root/LobbyPanel/LobbyScroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SeatsColumn" type="VBoxContainer" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Columns"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SeatsTitle" type="Label" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Columns/SeatsColumn"]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "Players"
+
+[node name="SeatBox" type="VBoxContainer" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Columns/SeatsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EditorSlot" type="VBoxContainer" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ForceEditor" parent="Margin/Root/LobbyPanel/LobbyScroll/Content/Columns/EditorSlot" instance=ExtResource("6_force")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Root/LobbyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LeaveButton" type="Button" parent="Margin/Root/LobbyPanel/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leave"
+
+[node name="InviteButton" type="Button" parent="Margin/Root/LobbyPanel/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Invite friends"
+
+[node name="SteamLabel" type="Label" parent="Margin/Root/LobbyPanel/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+
+[node name="StatusLabel" type="Label" parent="Margin/Root/LobbyPanel/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="ReadyButton" type="Button" parent="Margin/Root/LobbyPanel/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ready"
+
+[node name="StartButton" type="Button" parent="Margin/Root/LobbyPanel/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start battle"

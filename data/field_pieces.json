@@ -1,0 +1,25 @@
+{
+	"_comment": "Constructed terrain pieces for the height-map battlefield (game/field). All lengths are meters (1 inch of the tabletop game = 7.5 m). kind: hill (reshapes the ground: height is the peak raise, negative digs a pit; footprint circle uses radius, box uses size [x, z] plus a smooth falloff edge), foliage (trees and scrub: see-through, +1 range per inch along the line and 6 inches blocks, height is how tall the foliage is above the ground; foliage pieces can also be painted with the brush; los open makes one that only affects movement) or structure (buildings: los solid blocks the line, los structure is an open structure that gives partial cover). footprint: circle (radius) or box (size). grade: movement grade 0 impassable, 1 plain, 2 rough, 3 difficult (defaults: hill 1, foliage 3, solid structure 0, open structure 3). cover: extra range added to shots through it. decor lists the props drawn: {shape: cone|box|cylinder, scatter: props per 100 square meters (or count), fill: true to fill the whole footprint, radius, height [min, max], color} or {model: path in the mod, scale, yaw}. Without decor foliage gets cone trees and structures a solid block. Mods add pieces with a \"field_pieces\" data file in the same format.",
+	"pieces": {
+		"hill_small": {"name": "Small Hill", "kind": "hill", "footprint": "circle", "radius": 30, "height": 7},
+		"hill_large": {"name": "Large Hill", "kind": "hill", "footprint": "circle", "radius": 70, "height": 18},
+		"mesa": {"name": "Mesa", "kind": "hill", "footprint": "box", "size": [60, 36], "edge": 14, "height": 12},
+		"ridge": {"name": "Ridge", "kind": "hill", "footprint": "box", "size": [120, 10], "edge": 22, "height": 14},
+		"crater": {"name": "Crater", "kind": "hill", "footprint": "circle", "radius": 28, "height": -5},
+		"wood": {"name": "Wood", "kind": "foliage", "footprint": "circle", "radius": 42, "height": 13,
+			"decor": [{"shape": "cone", "scatter": 4.0, "radius": 1.7, "height": [9, 14], "color": [0.07, 0.27, 0.13]}]},
+		"grove": {"name": "Grove", "kind": "foliage", "footprint": "circle", "radius": 16, "height": 11,
+			"decor": [{"shape": "cone", "scatter": 4.0, "radius": 1.6, "height": [8, 12], "color": [0.09, 0.3, 0.14]}]},
+		"scrub": {"name": "Scrub", "kind": "foliage", "footprint": "circle", "radius": 22, "height": 1.5, "grade": 2,
+			"decor": [{"shape": "cone", "scatter": 6.0, "radius": 1.0, "height": [0.8, 1.5], "color": [0.34, 0.42, 0.2]}]},
+		"rubble": {"name": "Rubble", "kind": "foliage", "los": "open", "footprint": "circle", "radius": 18, "height": 1, "grade": 2,
+			"decor": [{"shape": "box", "scatter": 5.0, "radius": 0.7, "height": [0.3, 0.9], "color": [0.48, 0.46, 0.43]}]},
+		"bog": {"name": "Bog", "kind": "foliage", "los": "open", "footprint": "circle", "radius": 24, "height": 0.5, "grade": 3,
+			"decor": [{"shape": "cylinder", "scatter": 3.0, "radius": 1.8, "height": [0.06, 0.12], "color": [0.22, 0.27, 0.22]}]},
+		"house": {"name": "House", "kind": "structure", "footprint": "box", "size": [14, 11], "height": 8, "color": [0.62, 0.58, 0.52]},
+		"warehouse": {"name": "Warehouse", "kind": "structure", "footprint": "box", "size": [32, 18], "height": 10, "color": [0.5, 0.52, 0.55]},
+		"tower": {"name": "Tower", "kind": "structure", "footprint": "circle", "radius": 5, "height": 28, "color": [0.6, 0.6, 0.62]},
+		"wall": {"name": "Ruined Wall", "kind": "structure", "los": "structure", "footprint": "box", "size": [22, 2.5], "height": 4, "grade": 3, "color": [0.45, 0.43, 0.42]},
+		"ruins": {"name": "Ruins", "kind": "structure", "los": "structure", "footprint": "box", "size": [26, 22], "height": 5, "grade": 3, "color": [0.4, 0.39, 0.41]}
+	}
+}

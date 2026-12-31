@@ -1,0 +1,169 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/quick_play/quick_play.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/hexwar_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://ui/main_menu/hex_background.gd" id="3_hexbg"]
+[ext_resource type="PackedScene" path="res://ui/common/labelled_field.tscn" id="4_field"]
+[ext_resource type="PackedScene" path="res://ui/env_picker.tscn" id="5_env"]
+
+[node name="QuickPlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="HexBackground" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_hexbg")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="Root" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Margin/Root"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "QUICK PLAY"
+
+[node name="Rules" type="HFlowContainer" parent="Margin/Root"]
+layout_mode = 2
+theme_override_constants/h_separation = 22
+
+[node name="BattlefieldField" parent="Margin/Root/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Battlefield"
+
+[node name="ShapeOption" type="OptionButton" parent="Margin/Root/Rules/BattlefieldField"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TerrainField" parent="Margin/Root/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Terrain"
+
+[node name="BiomeOption" type="OptionButton" parent="Margin/Root/Rules/TerrainField"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TableField" parent="Margin/Root/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Smooth terrain (instead of hexes)"
+
+[node name="TableBox" type="HBoxContainer" parent="Margin/Root/Rules/TableField"]
+layout_mode = 2
+
+[node name="FieldCheck" type="CheckBox" parent="Margin/Root/Rules/TableField/TableBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Height-map table"
+
+[node name="FieldEditButton" type="Button" parent="Margin/Root/Rules/TableField/TableBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit table..."
+
+[node name="EnvPicker" parent="Margin/Root/Rules" instance=ExtResource("5_env")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayersField" parent="Margin/Root/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Players"
+
+[node name="PlayerSpin" type="SpinBox" parent="Margin/Root/Rules/PlayersField"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 2.0
+max_value = 6.0
+value = 2.0
+
+[node name="BudgetField" parent="Margin/Root/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Class budget per force"
+
+[node name="BudgetSpin" type="SpinBox" parent="Margin/Root/Rules/BudgetField"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 99.0
+value = 1.0
+
+[node name="MinField" parent="Margin/Root/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Min elements"
+
+[node name="MinSpin" type="SpinBox" parent="Margin/Root/Rules/MinField"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 30.0
+value = 1.0
+
+[node name="MaxField" parent="Margin/Root/Rules" instance=ExtResource("4_field")]
+layout_mode = 2
+caption = "Max elements"
+
+[node name="MaxSpin" type="SpinBox" parent="Margin/Root/Rules/MaxField"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 30.0
+value = 1.0
+
+[node name="ForcesScroll" type="ScrollContainer" parent="Margin/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ForceBox" type="HFlowContainer" parent="Margin/Root/ForcesScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Root"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Margin/Root/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="StatusLabel" type="Label" parent="Margin/Root/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="AutoFillButton" type="Button" parent="Margin/Root/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Auto-fill all"
+
+[node name="StartButton" type="Button" parent="Margin/Root/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start battle"

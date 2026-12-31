@@ -1,0 +1,7 @@
+{
+	"_comment": "Terran Concord units (placeholder). Same format as generic.json. The faction's units are added to the generic ones.",
+	"units": {
+		"concord_guardian": {"name": "Concord Guardian", "model": "mech", "c": 3, "m": 3, "f": 5, "a": 5, "d": 3, "abilities": ["walker", "bracing_mass"], "height": 13.0, "barrel": 0.6},
+		"concord_lancer": {"name": "Concord Lancer", "model": "hover", "c": 2, "m": 6, "f": 3, "a": 2, "d": 3, "abilities": ["hover", "rapid"], "height": 2.6, "barrel": 0.45}
+	}
+}

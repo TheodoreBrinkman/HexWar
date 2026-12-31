@@ -1,0 +1,5 @@
+{
+	"munitions": {
+		"example_heavy_tracer": {"kind": "tracer", "size": 0.25, "length_m": 4.0, "speed": 160, "color": "#ffaa33", "trail": "fire", "impact": 3.0}
+	}
+}

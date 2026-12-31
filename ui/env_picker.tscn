@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/env_picker.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/common/labelled_field.tscn" id="2_field"]
+
+[node name="EnvPicker" type="HFlowContainer"]
+theme_override_constants/h_separation = 22
+script = ExtResource("1_script")
+
+[node name="ConditionsField" parent="." instance=ExtResource("2_field")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ConditionsButton" type="MenuButton" parent="ConditionsField"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "None"
+flat = false
+
+[node name="AtmosphereField" parent="." instance=ExtResource("2_field")]
+layout_mode = 2
+caption = "Atmosphere"
+
+[node name="AtmosphereOption" type="OptionButton" parent="AtmosphereField"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GravityField" parent="." instance=ExtResource("2_field")]
+layout_mode = 2
+caption = "Gravity"
+
+[node name="GravityOption" type="OptionButton" parent="GravityField"]
+unique_name_in_owner = true
+layout_mode = 2

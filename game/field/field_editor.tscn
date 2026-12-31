@@ -1,0 +1,177 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/field/field_editor.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme/hexwar_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://game/field/field_map.gd" id="3_map"]
+
+[sub_resource type="Environment" id="Environment_table"]
+background_mode = 1
+background_color = Color(0.12, 0.17, 0.22, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.75, 0.8, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Material_ghost"]
+shading_mode = 0
+no_depth_test = true
+vertex_color_use_as_albedo = true
+
+[node name="FieldEditor" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.05, 0.08, 0.96)
+
+[node name="Layout" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Side" type="VBoxContainer" parent="Layout"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Layout/Side"]
+layout_mode = 2
+theme_type_variation = &"SubheadingLabel"
+text = "HEIGHT-MAP TABLE"
+
+[node name="SurfaceBox" type="VBoxContainer" parent="Layout/Side"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Layout/Side/SurfaceBox"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Surface"
+
+[node name="SurfaceOption" type="OptionButton" parent="Layout/Side/SurfaceBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SeedBox" type="VBoxContainer" parent="Layout/Side"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Layout/Side/SeedBox"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Seed"
+
+[node name="SeedSpin" type="SpinBox" parent="Layout/Side/SeedBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 99999.0
+
+[node name="PieceBox" type="VBoxContainer" parent="Layout/Side"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Caption" type="Label" parent="Layout/Side/PieceBox"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Piece to place or paint"
+
+[node name="PieceList" type="ItemList" parent="Layout/Side/PieceBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BrushBox" type="HBoxContainer" parent="Layout/Side"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PaintCheck" type="CheckBox" parent="Layout/Side/BrushBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Brush"
+
+[node name="BrushSpin" type="SpinBox" parent="Layout/Side/BrushBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Brush radius in inches"
+min_value = 0.5
+max_value = 6.0
+step = 0.5
+value = 2.0
+
+[node name="InfoLabel" type="Label" parent="Layout/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Layout/Side"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Click: place, right: remove. Brush: drag to paint, right drag erases. Q/E turn, wheel zoom, WASD pan."
+autowrap_mode = 3
+
+[node name="ClearButton" type="Button" parent="Layout/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear the table"
+
+[node name="Buttons" type="HBoxContainer" parent="Layout/Side"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DoneButton" type="Button" parent="Layout/Side/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Use this table"
+
+[node name="CancelButton" type="Button" parent="Layout/Side/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"
+
+[node name="ViewContainer" type="SubViewportContainer" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Layout/ViewContainer"]
+handle_input_locally = false
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Layout/ViewContainer/Viewport"]
+
+[node name="Sun" type="DirectionalLight3D" parent="Layout/ViewContainer/Viewport/World"]
+rotation = Vector3(-0.872665, -0.610865, 0)
+
+[node name="Env" type="WorldEnvironment" parent="Layout/ViewContainer/Viewport/World"]
+environment = SubResource("Environment_table")
+
+[node name="Camera" type="Camera3D" parent="Layout/ViewContainer/Viewport/World"]
+unique_name_in_owner = true
+far = 3000.0
+
+[node name="Map" type="Node3D" parent="Layout/ViewContainer/Viewport/World"]
+unique_name_in_owner = true
+script = ExtResource("3_map")
+
+[node name="Ghost" type="MeshInstance3D" parent="Layout/ViewContainer/Viewport/World"]
+unique_name_in_owner = true
+material_override = SubResource("Material_ghost")

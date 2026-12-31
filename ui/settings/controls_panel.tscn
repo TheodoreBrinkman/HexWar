@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/settings/controls_panel.gd" id="1_script"]
+
+[node name="ControlsPanel" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_script")
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Click a binding, then press the new key, mouse button or gamepad input. Esc cancels; Delete clears. The mouse itself is fixed: left click selects and chooses, drag with the right button to turn the camera, a right click takes back the last path point. Gamepad menus use the stick or D-pad and A / B."
+autowrap_mode = 3
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderAction" type="Label" parent="Header"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CaptionLabel"
+text = "CONTROL"
+
+[node name="HeaderKey1" type="Label" parent="Header"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "KEY / MOUSE"
+
+[node name="HeaderKey2" type="Label" parent="Header"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "ALTERNATE"
+
+[node name="HeaderPad" type="Label" parent="Header"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "GAMEPAD"
+
+[node name="HeaderSpacer" type="Control" parent="Header"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatusLabel" type="Label" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"HintLabel"
+autowrap_mode = 3
+
+[node name="ResetAllButton" type="Button" parent="Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset all controls"
